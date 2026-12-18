@@ -1,0 +1,102 @@
+[
+  {
+    "id": "scam_01_tcs_spoof_fee",
+    "expected_verdict": "HIGH RISK",
+    "text": "Congratulations! You are selected without interview for TCS Ninja Software Engineer role. Contact HR at hr@tcs-careers-india.com. Please pay Rs. 1500 registration fee via UPI to tcs.onboarding@okicici within 4 hours to confirm your slot."
+  },
+  {
+    "id": "scam_02_infosys_gmail_laptop",
+    "expected_verdict": "HIGH RISK",
+    "text": "Infosys Campus Drive 2027: Direct selection from resume! Send your Aadhaar card and PAN card copy along with refundable laptop deposit of ₹ 2500 via GPay. Contact infosys.hr.team@gmail.com. Offer expires today!"
+  },
+  {
+    "id": "scam_03_wipro_whatsapp_only",
+    "expected_verdict": "HIGH RISK",
+    "text": "Wipro Ltd Internship Offer: You have been shortlisted directly from resume. WhatsApp only on +91-9876543210 for onboarding. Pay training fee Rs 1999 on PhonePe before 6 PM today. Visit https://bit.ly/wipro-offer-2027"
+  },
+  {
+    "id": "scam_04_spf_dkim_fail_header",
+    "expected_verdict": "HIGH RISK",
+    "text": "From: \"Amazon HR\" <hr@amaz0n-hiring.com>\nReturn-Path: <bounce@mailer-xyz123.ru>\nAuthentication-Results: mx.google.com; spf=fail smtp.mailfrom=mailer-xyz123.ru; dkim=fail; dmarc=fail\nSubject: Direct Offer Letter\n\nPay Rs. 1200 processing fee within 2 hours to receive your Amazon offer letter."
+  },
+  {
+    "id": "scam_05_google_telegram_upi",
+    "expected_verdict": "HIGH RISK",
+    "text": "Google STEP Internship 2027: 100% guaranteed internship! Chat on Telegram @google_hr_india. Send KYC (Aadhaar & bank account details) and pay security deposit ₹ 3000 to hr.pay@ybl. Last chance!"
+  },
+  {
+    "id": "scam_06_flipkart_homoglyph",
+    "expected_verdict": "HIGH RISK",
+    "text": "Flipkart Supply Chain Intern: Selected without interview. Email hr@fl1pkart-jobs.in and pay kit charges Rs 999 via Paytm QR code within 12 hours."
+  },
+  {
+    "id": "scam_07_razorpay_shortlink",
+    "expected_verdict": "HIGH RISK",
+    "text": "Razorpay Fintech Internship: Pay refundable deposit ₹ 1500 via UPI to confirm. No interview required. Apply via https://tinyurl.com/rzp-intern-2027 within 3 hours."
+  },
+  {
+    "id": "scam_08_accenture_rediffmail",
+    "expected_verdict": "HIGH RISK",
+    "text": "Accenture ASE Offer: Contact accenture.onboarding@rediffmail.com. Submit PAN card, Aadhaar, and pay Rs. 2000 onboarding fee today."
+  },
+  {
+    "id": "scam_09_cognizant_telegram",
+    "expected_verdict": "HIGH RISK",
+    "text": "Cognizant GenC Next: Direct selection! Join Telegram channel t.me/cognizant_hr_2027 and pay Rs 1499 training charges via Google Pay."
+  },
+  {
+    "id": "scam_10_microsoft_spoof_pii",
+    "expected_verdict": "HIGH RISK",
+    "text": "Microsoft India Remote Intern: Reply to recruitment@microsoft-careers-portal.com with bank account number, IFSC code, and Rs. 2500 laptop deposit within 24 hours."
+  },
+  {
+    "id": "scam_11_zomato_whatsapp",
+    "expected_verdict": "HIGH RISK",
+    "text": "Zomato Operations Intern: Guaranteed placement! WhatsApp me at wa.me/919999988888 and pay registration fee Rs 750 via PhonePe."
+  },
+  {
+    "id": "scam_12_hcl_outlook_urgency",
+    "expected_verdict": "HIGH RISK",
+    "text": "HCLTech Graduate Engineer: Contact hcl.careers.india@outlook.com. Limited slots left, pay Rs. 1800 security deposit via UPI immediately."
+  },
+  {
+    "id": "suspicious_13_free_webmail_urgency",
+    "expected_verdict": "SUSPICIOUS",
+    "text": "Hi Student, we liked your GitHub profile for a Backend Intern role. Please reply to hr.startup.recruit@gmail.com within 2 hours as offer expires today."
+  },
+  {
+    "id": "suspicious_14_shortener_whatsapp",
+    "expected_verdict": "SUSPICIOUS",
+    "text": "Internship opening for B.Tech CSE 2027 batch. WhatsApp only on +91-9000011111 and fill form at https://rb.gy/intern27"
+  },
+  {
+    "id": "suspicious_15_zero_interview_whatsapp",
+    "expected_verdict": "SUSPICIOUS",
+    "text": "Congratulations! You are selected without interview for our Data Analyst internship. Chat on WhatsApp +91-9123456789 to begin."
+  },
+  {
+    "id": "safe_16_tcs_official",
+    "expected_verdict": "SAFE",
+    "text": "From: \"TCS Campus Recruitment\" <careers@tcs.com>\nReturn-Path: <careers@tcs.com>\nAuthentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass\n\nDear Candidate, Thank you for attending the TCS NQT and technical interview. Your official offer letter is available on https://nextstep.tcs.com. There is no fee at any stage of recruitment."
+  },
+  {
+    "id": "safe_17_infosys_official",
+    "expected_verdict": "SAFE",
+    "text": "Dear Student, Following your technical and HR interview rounds, we are pleased to extend an offer for Systems Engineer at Infosys. Please log in to https://infytq.infosys.com or email talent.acquisition@infosys.com for queries."
+  },
+  {
+    "id": "safe_18_google_official",
+    "expected_verdict": "SAFE",
+    "text": "Hi Candidate, Your Google Software Engineering Intern interview feedback is positive! Our recruiter at recruiting@google.com will schedule a call to walk through your offer details on https://careers.google.com."
+  },
+  {
+    "id": "safe_19_razorpay_official",
+    "expected_verdict": "SAFE",
+    "text": "From: campus@razorpay.com\nSubject: Razorpay Summer Internship Offer\n\nCongratulations on clearing all 3 interview rounds! Your stipend and joining date are detailed in the attached portal link https://razorpay.com/jobs."
+  },
+  {
+    "id": "safe_20_aicte_official",
+    "expected_verdict": "SAFE",
+    "text": "AICTE National Internship Portal Notification: Your application has been shortlisted for interview by the host organization. Check status at https://internship.aicte-india.org."
+  }
+]

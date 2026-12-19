@@ -483,7 +483,7 @@ SCAM_REGEX_RULES = [
         "category": "Process & Urgency",
         "title": "Unverified Govt Incentive / Guaranteed Placement Bait",
         "severity": Severity.HIGH,
-        "points": 25,
+        "points": 30,
         "pattern": re.compile(
             r"(govt\.?\s*incentive|government\s*(?:of\s*india\s*)?(?:skilling\s*)?incentive|"
             r"100%\s*placement\s*(?:assistance|guarantee)|official\s*whatsapp\s*community|"

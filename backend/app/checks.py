@@ -188,8 +188,11 @@ def check_domain_spoofing(domains: List[str], text: str) -> List[Finding]:
                         )
                     break
 
-    # Also check if a major company is named in the offer text while only free webmail is present
-    if "FREE_WEBMAIL_HR" in seen_rules and "COMPANY_MISMATCH" not in seen_rules:
+    # Also check if a major company is named in the offer text while no official domain is present
+    has_non_official_domain = any(
+        not _is_official_domain(d) and d not in URL_SHORTENER_DOMAINS for d in domains
+    )
+    if ("FREE_WEBMAIL_HR" in seen_rules or has_non_official_domain) and "COMPANY_MISMATCH" not in seen_rules:
         for company in OFFICIAL_COMPANY_DOMAINS:
             token = company.lower().split("/")[0].strip()
             if re.search(rf"\b{re.escape(token)}\b", text_lower):
@@ -198,15 +201,15 @@ def check_domain_spoofing(domains: List[str], text: str) -> List[Finding]:
                     Finding(
                         rule_id="COMPANY_MISMATCH",
                         category="Domain & Identity",
-                        title=f"Claims to Represent {company} via Unverified Email",
+                        title=f"Claims to Represent {company} via Unverified Domain",
                         severity=Severity.CRITICAL,
-                        points=15,
+                        points=25,
                         quoted_line=_find_matching_line(
                             text, re.compile(rf"\b{re.escape(token)}\b", re.IGNORECASE)
                         ),
                         explanation=(
-                            f"The message references {company} but uses a free webmail address "
-                            f"instead of an official {company} domain."
+                            f"The message references {company} but originates from an unverified "
+                            f"or non-official domain instead of an official {company} domain."
                         ),
                     )
                 )
@@ -463,15 +466,31 @@ SCAM_REGEX_RULES = [
     {
         "rule_id": "URGENCY_PRESSURE",
         "category": "Process & Urgency",
-        "title": "High-Pressure / Artificial Deadline",
+        "title": "High-Pressure / Artificial Scarcity Deadline",
         "severity": Severity.MEDIUM,
         "points": 15,
         "pattern": re.compile(
             r"(within\s*(?:1|2|3|4|6|12|24)\s*hours?|offer\s*expires?\s*(?:today|tonight|soon)|"
-            r"last\s*chance|urgent\s*payment|pay\s*immediately|limited\s*slots?\s*left)",
+            r"last\s*chance|urgent\s*payment|pay\s*immediately|limited\s*(?:slots?|seats?)|"
+            r"first[-\s]*come,?\s*first[-\s]*served|batch\s*closes?\s*today|secure\s*your\s*slot|"
+            r"slots?\s*(?:are\s*)?allocated)",
             re.IGNORECASE,
         ),
-        "explanation": "Artificial urgency is used to pressure students into paying before verifying with their placement cell.",
+        "explanation": "Artificial urgency and limited-slot pressure are used to rush students before verifying with their placement cell.",
+    },
+    {
+        "rule_id": "INCENTIVE_PLACEMENT_BAIT",
+        "category": "Process & Urgency",
+        "title": "Unverified Govt Incentive / Guaranteed Placement Bait",
+        "severity": Severity.HIGH,
+        "points": 25,
+        "pattern": re.compile(
+            r"(govt\.?\s*incentive|government\s*(?:of\s*india\s*)?(?:skilling\s*)?incentive|"
+            r"100%\s*placement\s*(?:assistance|guarantee)|official\s*whatsapp\s*community|"
+            r"confirm\s*your\s*selection\s*here)",
+            re.IGNORECASE,
+        ),
+        "explanation": "Combining MNC/government incentive claims with '100% placement' and WhatsApp community registration is a common campus training scam.",
     },
     {
         "rule_id": "EARLY_PII_HARVEST",

@@ -119,3 +119,20 @@ def test_pii_redaction():
     assert "[REDACTED-AADHAAR]" in masked
     assert "[REDACTED-PAN]" in masked
     assert "[REDACTED-PHONE]" in masked
+
+
+def test_real_world_ibm_incentive_campus_scam():
+    text = (
+        "From: gauri.1251080076@vit.edu\n"
+        "Exclusive Opportunity for CU Students | Rs 5,000 Govt. Incentive - IBM Career Program\n"
+        "Limited Seats: Only 20 slots are allocated to your college. First-come, first-served.\n"
+        "100% Placement Assistance. Official WhatsApp Community: JOIN THE OFFICIAL COMMUNITY\n"
+        "Make sure you secure your slot before the scholarship batch closes today."
+    )
+    score, verdict, findings, _ = _evaluate_text(text)
+    rule_ids = {f.rule_id for f in findings}
+    assert "COMPANY_MISMATCH" in rule_ids
+    assert "URGENCY_PRESSURE" in rule_ids
+    assert "INCENTIVE_PLACEMENT_BAIT" in rule_ids
+    assert verdict == Verdict.HIGH_RISK
+    assert score >= 65

@@ -3,7 +3,7 @@
 import io
 from typing import Optional, Tuple
 import fitz  # PyMuPDF
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 import pytesseract
 
 from app.known_domains import URL_SHORTENER_DOMAINS
@@ -34,10 +34,19 @@ def extract_from_pdf(file_bytes: bytes) -> Tuple[str, Optional[str]]:
 
 
 def extract_from_image(file_bytes: bytes) -> Tuple[str, Optional[str]]:
-    """Extract text from a screenshot using Tesseract OCR with graceful fallback."""
+    """Extract text from a screenshot using Tesseract OCR with upscaling & graceful fallback."""
     try:
         image = Image.open(io.BytesIO(file_bytes))
         image.load()
+        # Mobile screenshots are often narrow; upscale + autocontrast for crisp Tesseract OCR
+        image = ImageOps.grayscale(image)
+        if image.width < 1200:
+            scale = max(2, min(4, 1400 // max(1, image.width)))
+            image = image.resize(
+                (image.width * scale, image.height * scale),
+                Image.Resampling.LANCZOS,
+            )
+        image = ImageOps.autocontrast(image)
     except (UnidentifiedImageError, Exception) as exc:
         return "", f"Invalid or unreadable image file: {exc}"
 

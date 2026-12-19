@@ -10,7 +10,9 @@
 [![Privacy](https://img.shields.io/badge/Privacy-Stateless_·_Zero_ID_Storage-065F46?style=for-the-badge)](.)
 [![Backend](https://img.shields.io/badge/FastAPI-Python_3.11+-0F766E?style=for-the-badge&logo=fastapi&logoColor=white)](./backend)
 [![Frontend](https://img.shields.io/badge/Next.js_15-Tailwind_CSS-1C1917?style=for-the-badge&logo=nextdotjs&logoColor=white)](./frontend)
-[![Tests](https://img.shields.io/badge/Pytest-5%2F5_Passing-15803D?style=for-the-badge)](./backend/tests/test_checks.py)
+[![Tests](https://img.shields.io/badge/Pytest-6%2F6_Passing-15803D?style=for-the-badge)](./backend/tests/test_checks.py)
+
+**[Live App (`ak4cse.me/builds/offershield`)](https://ak4cse.me/builds/offershield)** · **[Vercel Mirror](https://offer-shield.vercel.app/)** · **[Backend Health](https://offershield-api-nk6c.onrender.com/health)**
 
 </div>
 

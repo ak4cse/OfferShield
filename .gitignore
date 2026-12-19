@@ -16,9 +16,10 @@ frontend/out/
 backend/.env
 frontend/.env.local
 
-# Local archives & large presentation binaries
+# Local archives & large media/presentation binaries
 *.zip
 *.pptx
+*.mp4
 
 # OS
 .DS_Store

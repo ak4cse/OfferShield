@@ -34,23 +34,17 @@ def extract_from_pdf(file_bytes: bytes) -> Tuple[str, Optional[str]]:
 
 
 def extract_from_image(file_bytes: bytes) -> Tuple[str, Optional[str]]:
-    """Extract text from a screenshot using Tesseract OCR with fast upscaling & graceful fallback."""
+    """Extract text from a screenshot using Tesseract OCR with graceful fallback."""
     try:
         image = Image.open(io.BytesIO(file_bytes))
         image.load()
         image = ImageOps.grayscale(image)
-        # Upscale narrow mobile screenshots 2x (capped at 1.2M pixels so free-tier OCR stays <5s)
-        if image.width < 900 and (image.width * image.height) < 300_000:
-            image = image.resize(
-                (image.width * 2, image.height * 2),
-                Image.Resampling.BILINEAR,
-            )
         image = ImageOps.autocontrast(image)
     except (UnidentifiedImageError, Exception) as exc:
         return "", f"Invalid or unreadable image file: {exc}"
 
     try:
-        text = pytesseract.image_to_string(image, config="--oem 1 --psm 6")
+        text = pytesseract.image_to_string(image, config="--psm 6", timeout=25)
         cleaned = text.strip()
         if not cleaned:
             return "", "OCR completed but no readable text was detected in the screenshot."

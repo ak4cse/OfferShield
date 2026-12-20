@@ -12,7 +12,7 @@
 [![Frontend](https://img.shields.io/badge/Next.js_15-Tailwind_CSS-1C1917?style=for-the-badge&logo=nextdotjs&logoColor=white)](./frontend)
 [![Tests](https://img.shields.io/badge/Pytest-6%2F6_Passing-15803D?style=for-the-badge)](./backend/tests/test_checks.py)
 
-**[Live App (`ak4cse.me/builds/offershield`)](https://ak4cse.me/builds/offershield)** · **[Vercel Mirror](https://offer-shield.vercel.app/)** · **[Backend Health](https://offershield-api-nk6c.onrender.com/health)**
+**[Live App (`ak4cse.me/builds/offershield`)](https://ak4cse.me/builds/offershield)** · **[Vercel Mirror](https://offer-shield.vercel.app/)** · **[YouTube Demo](https://youtu.be/cqEIXMHyyj4)** · **[Backend Health](https://offershield-api-nk6c.onrender.com/health)**
 
 </div>
 
@@ -60,16 +60,36 @@ OfferShield never relies on an LLM to decide whether an offer is fraudulent. Eve
 | :--- | :--- | :--- | :---: |
 | **Domain & Identity** | `DOMAIN_SPOOF` | Levenshtein & homoglyph typosquatting (`tcs-careers-india.com`, `amaz0n-hiring.com`) against 40+ official recruiter domains | `+35` |
 | **Domain & Identity** | `FREE_WEBMAIL_HR` | Official-sounding HR offers sent from `@gmail.com`, `@rediffmail.com`, `@outlook.com` | `+25` |
+| **Domain & Identity** | `COMPANY_MISMATCH` | Claims to represent an MNC (TCS, Infosys, IBM, Google, etc.) from an unverified/non-official domain | `+25` |
 | **Payment & Fee Traps** | `UPFRONT_FEE` | Registration, laptop, training, kit, or security deposit demands (`₹` / `Rs.`) | `+35` |
 | **Payment & Fee Traps** | `UPI_PAYMENT_DEMAND` | Personal UPI IDs (`@okicici`, `@ybl`, `@oksbi`), GPay, PhonePe, Paytm QR requests | `+30` |
 | **Payment & Fee Traps** | `EARLY_PII_HARVEST` | Pre-onboarding requests for Aadhaar, PAN, bank account, or IFSC details | `+25` |
 | **Process & Urgency** | `ZERO_INTERVIEW` | *"Selected without interview"*, *"direct selection"*, *"100% guaranteed job"* | `+20` |
+| **Process & Urgency** | `INCENTIVE_PLACEMENT_BAIT` | Unverified *"Govt. Incentive"*, *"100% Placement Assistance"*, or *"Official WhatsApp Community"* bait | `+30` |
 | **Process & Urgency** | `MESSAGING_ONLY_HR` | WhatsApp-only or Telegram-only recruitment isolation (`wa.me/`, `t.me/`) | `+15` |
-| **Process & Urgency** | `URGENCY_PRESSURE` | High-pressure deadlines (*"within 2 hours"*, *"offer expires today"*) | `+15` |
+| **Process & Urgency** | `URGENCY_PRESSURE` | High-pressure deadlines & artificial scarcity (*"within 2 hours"*, *"only 20 slots"*, *"batch closes today"*) | `+15` |
 | **Links & Headers** | `SPF_FAIL` / `DKIM_DMARC_FAIL` / `HEADER_MISMATCH` | Failed `Authentication-Results` / `Received-SPF` and `From` vs `Return-Path` mismatch | `+15–25` |
 | **Links & Headers** | `URL_SHORTENER` | Obfuscated shortlinks (`bit.ly`, `tinyurl.com`, `rb.gy`) traced safely with SSRF private-IP blocking | `+15` |
 
 > **Verdict Thresholds:** `0–29` **SAFE** · `30–64` **SUSPICIOUS** · `65–100` **HIGH RISK**
+
+---
+
+## Validation, Security & API Reference
+
+### Benchmark & Live Verification
+- **Automated Test Suite (`pytest -v`):** **6 / 6 passing** (`test_domain_spoofing_detection`, `test_header_spf_dkim_failure`, `test_packager_500_char_and_5mb_limits`, `test_20_sample_benchmark_accuracy`, `test_pii_redaction`, `test_real_world_ibm_incentive_campus_scam`).
+- **20-Sample Benchmark (`backend/tests/fixtures/samples.json`):** `≥90%` classification accuracy across anonymized Indian fake, suspicious, and legitimate offers.
+- **Live Production Latency:** `<500 ms` for text/URL/PDF triage; `~3.96s` for mobile screenshot Tesseract OCR on Render's free tier (`OMP_THREAD_LIMIT=1` + `25s` timeout guard).
+- **Privacy & Redaction Guarantees:** Stateless in-memory processing, SSRF private/loopback IP blocking in `trace_urls`, and automatic masking of 12-digit Aadhaar, PAN, and Indian mobile numbers inside `report.txt` and `analysis.json`.
+
+### Stateless API Endpoints
+| Method & Path | Purpose |
+| :--- | :--- |
+| `GET /health` | Service health & stateless status check |
+| `POST /api/analyze` | Multipart PDF / screenshot OCR / raw text / email headers / URL triage |
+| `POST /api/analyze-batch` | Placement-Cell Mode batch triage (up to 25 forwarded offers) |
+| `POST /api/export-pack` | Streams PII-redacted `≤5 MB` ZIP (`report.txt`, `analysis.json`, evidence) |
 
 ---
 
@@ -153,3 +173,11 @@ Open **[http://localhost:3000](http://localhost:3000)** and try the 1-click **Fa
 | **Raj** | PDF/OCR extraction & URL/header parser |
 | **JaiVardhan** | Frontend UI & interactive risk scorecard |
 | **Abhishek** | 20-sample benchmark dataset, QA, documentation & demo video |
+
+---
+
+## Roadmap
+
+1. **Web MVP (Live):** Stateless PDF/OCR/Email/URL triage + `≤500`-char / `≤5 MB` cybercrime packager.
+2. **Campus Placement-Cell Suite:** CSV/Excel batch uploads & institute-wide scam-domain blocklist sharing.
+3. **Browser Extension & WhatsApp Bot:** One-click inline verification directly inside Gmail, LinkedIn, and WhatsApp.
